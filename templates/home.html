@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Welcome, Students!</h1>
+<p>This web application is developed using Flask and Jinja2.</p>
+{% endblock %}
+
+<h2>Building Web Applications with Flask</h2>
+
+<p>
+    This application demonstrates Flask routing, HTML templates,
+    user authentication, forms, and database management.
+</p>
+
+<a href="{{ url_for('about') }}" class="btn">Learn More</a>
+
+{% endblock %}

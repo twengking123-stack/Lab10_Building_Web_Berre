@@ -1,0 +1,31 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Create a New Account</h2>
+
+<p>Please fill in the details below:</p>
+
+<form method="POST">
+    {{ form.hidden_tag() }}
+
+    <div>
+        {{ form.email.label }}
+        {{ form.email(placeholder="Enter your email", size=30) }}
+    <p>{{ form.email.description }}</p>
+    </div>
+
+    <div>
+        {{ form.password.label }}
+        {{ form.password(placeholder="Enter your password", size=30) }}
+    </div>
+
+    {{ form.submit(class_="btn btn-primary") }}
+</form>
+
+@app.errorhandler(404)
+def page_not_found(e):
+    return render_template("404.html"), 404
+
+{% endblock %}

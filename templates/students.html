@@ -1,0 +1,81 @@
+
+{% extends "base.html" %}
+
+{% block title %}Student Records - TUP Manila{% endblock %}
+
+{% block content %}
+
+<h1>Student Records</h1>
+
+<p>Manage student information using this page.</p>
+
+<h2>Add a Student</h2>
+
+<form method="POST" action="{{ url_for('add_student') }}">
+
+    <label for="full_name">Full Name</label>
+    <input
+        type="text"
+        id="full_name"
+        name="full_name"
+        placeholder="Enter full name"
+        required
+    >
+
+    <label for="email">Email Address</label>
+    <input
+        type="email"
+        id="email"
+        name="email"
+        placeholder="Enter email address"
+        required
+    >
+
+    <button type="submit" class="btn">Add Student</button>
+
+</form>
+
+<hr>
+
+<h2>Student List</h2>
+
+{% if students %}
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Full Name</th>
+                <th>Email</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for student in students %}
+                <tr>
+                    <td>{{ student.id }}</td>
+                    <td>{{ student.full_name }}</td>
+                    <td>{{ student.email }}</td>
+                    <td>
+                        <form
+                            method="POST"
+                            action="{{ url_for('delete_student', id=student.id) }}"
+                        >
+                            <button type="submit" class="btn">
+                                Delete
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+{% else %}
+
+    <p>No student records found.</p>
+
+{% endif %}
+
+{% endblock %}
