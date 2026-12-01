@@ -19,7 +19,7 @@ class RegisterForm(FlaskForm):
         "Password",
         validators=[
             InputRequired(),
-            Length(min=4)
+            Length(min=8, max=128)
         ]
     )
 
@@ -29,16 +29,16 @@ class RegisterForm(FlaskForm):
 # LOGIN FORM
 class LoginForm(FlaskForm):
     email = StringField(
-    "Email",
-    description="Your school email address",
-    validators=[InputRequired(), Email(), Length(max=50)]
-)
-        
+        "Email",
+        description="Your school email address",
+        validators=[InputRequired(), Email(), Length(max=50)]
+    )
 
     password = PasswordField(
         "Password",
         validators=[
-            InputRequired()
+            InputRequired(),
+            Length(max=128)
         ]
     )
 

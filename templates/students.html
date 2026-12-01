@@ -7,11 +7,17 @@
 
 <h1>Student Records</h1>
 
-<p>Manage student information using this page.</p>
+<p class="profile-summary">Signed in as {{ current_user.display_name or current_user.email }} ({{ current_user.role }}).</p>
+{% if current_user.profile_image %}
+    <img class="profile-image" src="{{ url_for('static', filename='uploads/' ~ current_user.profile_image) }}" alt="Profile picture">
+{% endif %}
+<p><a class="btn" href="{{ url_for('profile') }}">Edit Profile</a></p>
 
+{% if current_user.role == 'admin' %}
 <h2>Add a Student</h2>
 
 <form method="POST" action="{{ url_for('add_student') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 
     <label for="full_name">Full Name</label>
     <input
@@ -34,6 +40,9 @@
     <button type="submit" class="btn">Add Student</button>
 
 </form>
+{% else %}
+<p>Your account has read-only access to student records.</p>
+{% endif %}
 
 <hr>
 
@@ -41,13 +50,13 @@
 
 {% if students %}
 
-    <table>
+    <div class="table-wrap"><table>
         <thead>
             <tr>
                 <th>ID</th>
                 <th>Full Name</th>
                 <th>Email</th>
-                <th>Action</th>
+                {% if current_user.role == 'admin' %}<th>Action</th>{% endif %}
             </tr>
         </thead>
 
@@ -57,20 +66,21 @@
                     <td>{{ student.id }}</td>
                     <td>{{ student.full_name }}</td>
                     <td>{{ student.email }}</td>
-                    <td>
+                    {% if current_user.role == 'admin' %}<td>
                         <form
                             method="POST"
                             action="{{ url_for('delete_student', id=student.id) }}"
                         >
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                             <button type="submit" class="btn">
                                 Delete
                             </button>
                         </form>
-                    </td>
+                    </td>{% endif %}
                 </tr>
             {% endfor %}
         </tbody>
-    </table>
+    </table></div>
 
 {% else %}
 
